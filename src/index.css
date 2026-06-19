@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --color-eye-bg-primary: #F5F0E8;
+  --color-eye-bg-secondary: #E8EDE4;
+  --color-eye-bg-tertiary: #E4EBF0;
+  --color-eye-bg-night: #F0E6D3;
+  --color-eye-bg-card: #FDFCF8;
+  
+  --color-eye-text-primary: #333333;
+  --color-eye-text-secondary: #666666;
+  --color-eye-text-muted: #999999;
+  
+  --color-eye-state-success: #E8F5E9;
+  --color-eye-state-warning: #FFF8E1;
+  --color-eye-state-error: #FFEBEE;
+  --color-eye-state-info: #E3F2FD;
+  
+  --color-eye-accent-primary: #B0C4DE;
+  --color-eye-accent-hover: #9BB5D4;
+  
+  --color-brand-primary: #FF6B35;
+  --color-brand-hover: #E85B28;
+  
+  --color-parent-primary: #2563EB;
+  --color-parent-hover: #1D4ED8;
+  --color-parent-bg: #F8FAFC;
+  
+  --font-sans: "Inter", "system-ui", "-apple-system", "PingFang SC", "Source Han Sans SC", "Noto Sans SC", "sans-serif";
+  
+  --radius-eye: 12px;
+  --radius-eye-sm: 8px;
+  --radius-eye-lg: 16px;
+  
+  --default-transition-duration: 300ms;
+}
+
+/* 全局极简护眼设定 */
+body {
+  @apply bg-eye-bg-primary text-eye-text-primary font-sans antialiased;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+}
+
+/* 适配特定颜色的 LaTeX 渲染文本颜色 */
+.katex {
+  color: var(--color-eye-text-primary);
+}
+
+/* 隐藏核心卡片（学习、练、改错卡片等）的滚动条以守护纯净心流 */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* 极致护眼夜间模式变量与类重写 - 仅在学生学习空间大容器内生效 */
+.student-theme-container[data-theme="night"] {
+  --color-eye-bg-primary: #1E1A14 !important;      /* 温润防蓝光暗茶色 */
+  --color-eye-bg-secondary: #2C251D !important;    /* 稍微亮一点的深褐色 */
+  --color-eye-bg-tertiary: #302A21 !important;
+  --color-eye-bg-night: #15120E !important;
+  --color-eye-bg-card: #272118 !important;         /* 极柔和卡片背景 */
+  
+  --color-eye-text-primary: #D1C4B0 !important;    /* 沙暖金：长时间阅读极低疲劳度 */
+  --color-eye-text-secondary: #AB9E89 !important;
+  --color-eye-text-muted: #7E725F !important;
+  
+  --color-eye-state-success: #1E2B1A !important;   /* 暗静淡绿 */
+  --color-eye-state-warning: #2D2719 !important;   /* 暗润金黄 */
+  --color-eye-state-error: #301C1E !important;     /* 暗温软红 */
+  --color-eye-state-info: #1A2230 !important;      /* 暗恬静蓝 */
+  
+  --color-eye-accent-primary: #6E88A6 !important;  /* 低对比度静谧蓝灰色 */
+  --color-eye-accent-hover: #829CB8 !important;
+
+  /* 容器自背景色 */
+  background-color: var(--color-eye-bg-primary) !important;
+  color: var(--color-eye-text-primary) !important;
+}
+
+/* 极致护眼夜间模式下后代样式定向覆盖 */
+.student-theme-container[data-theme="night"] .bg-\[\#FDFCF8\] {
+  background-color: var(--color-eye-bg-card) !important;
+}
+.student-theme-container[data-theme="night"] .bg-\[\#FAF9F5\] {
+  background-color: var(--color-eye-bg-secondary) !important;
+}
+.student-theme-container[data-theme="night"] .bg-\[\#FFFDF9\] {
+  background-color: var(--color-eye-bg-primary) !important;
+}
+.student-theme-container[data-theme="night"] .bg-white {
+  background-color: var(--color-eye-bg-secondary) !important;
+}
+
+/* 答题选项背景 overrides */
+.student-theme-container[data-theme="night"] .bg-\[\#F9F8F3\] {
+  background-color: var(--color-eye-bg-secondary) !important;
+}
+.student-theme-container[data-theme="night"] .bg-\[\#EDF2FA\] {
+  background-color: #1a273b !important; /* 护眼暗蓝 */
+}
+.student-theme-container[data-theme="night"] .bg-\[\#E2F0D9\] {
+  background-color: #1b2d18 !important; /* 护眼暗绿 */
+}
+.student-theme-container[data-theme="night"] .bg-\[\#FCE4D6\] {
+  background-color: #361a1a !important; /* 解答错误：护眼低反差暗深红 */
+}
+.student-theme-container[data-theme="night"] .bg-cyan-100\/30 {
+  background-color: rgba(110, 136, 166, 0.15) !important;
+}
+
+/* 各种卡片指示器/便签 override */
+.student-theme-container[data-theme="night"] .bg-amber-50 {
+  background-color: #2a2318 !important;
+  border-color: #3f3422 !important;
+}
+.student-theme-container[data-theme="night"] .text-amber-700 {
+  color: #e0ca9e !important;
+}
+.student-theme-container[data-theme="night"] .border-amber-200 {
+  border-color: #3f3422 !important;
+}
+.student-theme-container[data-theme="night"] .bg-orange-50\/50, 
+.student-theme-container[data-theme="night"] .bg-orange-50 {
+  background-color: #2e1d13 !important;
+}
+.student-theme-container[data-theme="night"] .text-\[\#C55A11\] {
+  color: #df9e75 !important;
+}
+.student-theme-container[data-theme="night"] .border-orange-200 {
+  border-color: #492e20 !important;
+}
+
+/* 正确/错误状态下的特别文本 */
+.student-theme-container[data-theme="night"] .text-\[\#388E3C\], 
+.student-theme-container[data-theme="night"] .text-green-950, 
+.student-theme-container[data-theme="night"] .text-emerald-800, 
+.student-theme-container[data-theme="night"] .text-green-700 {
+  color: #92bfa3 !important;
+}
+.student-theme-container[data-theme="night"] .text-\[\#D32F2F\], 
+.student-theme-container[data-theme="night"] .text-rose-950, 
+.student-theme-container[data-theme="night"] .text-rose-700, 
+.student-theme-container[data-theme="night"] .text-\[\#C62828\] {
+  color: #df9b9a !important;
+}
+.student-theme-container[data-theme="night"] .text-cyan-950 {
+  color: #b0c9e8 !important;
+}
+
+/* 极致夜间模式下 答题对错边框及小圆圈的精细重写 */
+.student-theme-container[data-theme="night"] .border-green-500\/30,
+.student-theme-container[data-theme="night"] .border-green-500\/35,
+.student-theme-container[data-theme="night"] .border-green-600 {
+  border-color: #385d38 !important;
+}
+.student-theme-container[data-theme="night"] .border-rose-500\/30,
+.student-theme-container[data-theme="night"] .border-rose-600 {
+  border-color: #7a3a3a !important;
+}
+.student-theme-container[data-theme="night"] .bg-\[\#E2F0D9\] {
+  background-color: #1e2a1e !important;
+}
+.student-theme-container[data-theme="night"] .bg-\[\#FCE4D6\] {
+  background-color: #331d1d !important;
+}
+
+/* 答题卡小圆圈文字和边框重置 */
+.student-theme-container[data-theme="night"] .border-green-600.text-green-700,
+.student-theme-container[data-theme="night"] .border-green-600.text-green-700.bg-white,
+.student-theme-container[data-theme="night"] .text-green-700 {
+  border-color: #446e44 !important;
+  color: #9acfae !important;
+  background-color: #1a231a !important;
+}
+.student-theme-container[data-theme="night"] .border-rose-600.text-rose-700,
+.student-theme-container[data-theme="night"] .border-rose-600.text-rose-700.bg-white,
+.student-theme-container[data-theme="night"] .text-rose-700 {
+  border-color: #8b4343 !important;
+  color: #efa7a6 !important;
+  background-color: #261616 !important;
+}
+
+.student-theme-container[data-theme="night"] .border-slate-300,
+.student-theme-container[data-theme="night"] .border-slate-400 {
+  border-color: #4a4135 !important;
+}
+
+/* 边框重写 */
+.student-theme-container[data-theme="night"] .border-\[\#E8EDE4\] {
+  border-color: var(--color-eye-bg-secondary) !important;
+}
+.student-theme-container[data-theme="night"] .border-slate-200 {
+  border-color: var(--color-eye-bg-secondary) !important;
+}
+.student-theme-container[data-theme="night"] .border-eye-bg-secondary {
+  border-color: var(--color-eye-bg-secondary) !important;
+}
+
+/* 特殊文字颜色覆盖 */
+.student-theme-container[data-theme="night"] .text-\[\#3C4A35\] {
+  color: var(--color-eye-text-primary) !important;
+}
+.student-theme-container[data-theme="night"] .text-\[\#5F7D50\] {
+  color: var(--color-eye-text-secondary) !important;
+}
+
+/* 富文本段落文字及 KaTeX 公式 */
+.student-theme-container[data-theme="night"] .prose {
+  color: var(--color-eye-text-primary) !important;
+}
+.student-theme-container[data-theme="night"] .prose p, 
+.student-theme-container[data-theme="night"] .prose li, 
+.student-theme-container[data-theme="night"] .prose strong, 
+.student-theme-container[data-theme="night"] .prose span, 
+.student-theme-container[data-theme="night"] .prose text, 
+.student-theme-container[data-theme="night"] .prose-slate {
+  color: var(--color-eye-text-primary) !important;
+}
+.student-theme-container[data-theme="night"] .prose ul {
+  color: var(--color-eye-text-primary) !important;
+}
+.student-theme-container[data-theme="night"] .katex, 
+.student-theme-container[data-theme="night"] .katex-display, 
+.student-theme-container[data-theme="night"] .katex-html, 
+.student-theme-container[data-theme="night"] .katex * {
+  color: var(--color-eye-text-primary) !important;
+}
